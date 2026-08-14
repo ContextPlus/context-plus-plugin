@@ -1,0 +1,4 @@
+interface:
+  display_name: "ContextPlus Status"
+  short_description: "Check ContextPlus health and authentication"
+  default_prompt: "Check the ContextPlus status for this project."

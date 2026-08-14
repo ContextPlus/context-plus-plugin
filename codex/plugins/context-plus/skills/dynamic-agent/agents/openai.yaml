@@ -1,0 +1,4 @@
+interface:
+  display_name: "ContextPlus Dynamic Agent"
+  short_description: "Run a fetched ContextPlus agent profile"
+  default_prompt: "Execute this task using the supplied ContextPlus agent identity."

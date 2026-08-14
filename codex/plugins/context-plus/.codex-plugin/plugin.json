@@ -1,0 +1,28 @@
+{
+    "name":  "context-plus",
+    "version":  "0.1.6",
+    "description":  "ContextPlus memory injection, post-turn triage, dynamic agents, and server-backed workflows for Codex.",
+    "author":  {
+                   "name":  "ContextPlus"
+               },
+    "repository":  "https://github.com/ContextPlus/context-plus-plugin",
+    "keywords":  [
+                     "memory",
+                     "workflows",
+                     "subagents",
+                     "context"
+                 ],
+    "skills":  "./skills/",
+    "interface":  {
+                      "displayName":  "ContextPlus",
+                      "shortDescription":  "Persistent project memory, workflows, and dynamic agents.",
+                      "longDescription":  "Inject relevant project memory into Codex turns, triage completed work, load project workflows, and launch server-defined specialist agents.",
+                      "developerName":  "ContextPlus",
+                      "category":  "Productivity",
+                      "capabilities":  [
+                                           "Read",
+                                           "Write"
+                                       ],
+                      "defaultPrompt":  "Show the available ContextPlus workflows and dynamic agents."
+                  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Request ContextPlus Memory"
+  short_description: "Retrieve memory for a running specialist"
+  default_prompt: "Retrieve more ContextPlus memory for this agent task."

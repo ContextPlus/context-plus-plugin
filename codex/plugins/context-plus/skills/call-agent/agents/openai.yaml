@@ -1,0 +1,4 @@
+interface:
+  display_name: "Call ContextPlus Agent"
+  short_description: "Delegate to a project-defined specialist"
+  default_prompt: "Show the ContextPlus agents available for delegation."

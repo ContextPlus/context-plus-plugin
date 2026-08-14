@@ -1,0 +1,20 @@
+{
+  "name": "context-plus",
+  "interface": {
+    "displayName": "ContextPlus"
+  },
+  "plugins": [
+    {
+      "name": "context-plus",
+      "source": {
+        "source": "local",
+        "path": "./codex/plugins/context-plus"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

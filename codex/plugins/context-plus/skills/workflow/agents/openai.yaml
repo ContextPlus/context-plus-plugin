@@ -1,0 +1,4 @@
+interface:
+  display_name: "ContextPlus Workflow"
+  short_description: "List or load a project workflow"
+  default_prompt: "Show the ContextPlus workflows available here."

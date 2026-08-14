@@ -1,0 +1,4 @@
+interface:
+  display_name: "Connect ContextPlus"
+  short_description: "Authenticate this project with ContextPlus"
+  default_prompt: "Connect this project to ContextPlus."
