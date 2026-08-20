@@ -98,7 +98,16 @@ def _resolve_project_config_path() -> Path | None:
     try:
         proj = os.environ.get("CLAUDE_PROJECT_DIR")
         if proj:
-            return Path(proj) / ".claude" / "cms.config.json"
+            # ONLY honour this path if the file is actually THERE. Returning it
+            # unconditionally dead-ends the cwd-upward search below, and under a git
+            # WORKTREE $CLAUDE_PROJECT_DIR names the worktree while the config lives at
+            # the main checkout's root -- so every worktree session silently lost its
+            # project config and reported "this project is not connected", which reads as
+            # NEVER CONFIGURED rather than "configured, but I looked in one place".
+            candidate = Path(proj) / ".claude" / "cms.config.json"
+            if candidate.is_file():
+                return candidate
+            # else: fall through to the cwd-upward search.
     except Exception:  # noqa: BLE001 — never-raise contract (M-1).
         pass
     try:

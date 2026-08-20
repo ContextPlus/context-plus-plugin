@@ -39,15 +39,26 @@ def plugin_root() -> Path:
 
 
 def project_root(start: str | Path | None = None) -> Path:
+    # An env var wins ONLY if a project config is actually there. Under a git WORKTREE
+    # it names the worktree while the config lives at the main checkout's root, so
+    # honouring it unconditionally dead-ends every lookup below it.
     for key in ("CODEX_PROJECT_DIR", "CLAUDE_PROJECT_DIR"):
         value = os.environ.get(key)
         if value:
-            return Path(value).resolve()
+            root = Path(value).resolve()
+            if any(c.is_file() for c in project_config_candidates(root)):
+                return root
     current = Path(start or os.getcwd()).resolve()
     if current.is_file():
         current = current.parent
+    # A CONFIG-bearing ancestor beats a merely .git-bearing one: a git worktree has a
+    # .git FILE of its own, so the marker alone would stop at the worktree and miss the
+    # config at the main checkout's root.
     for candidate in (current, *current.parents):
-        if (candidate / ".git").exists() or (candidate / ".claude" / "cms.config.json").is_file():
+        if any(c.is_file() for c in project_config_candidates(candidate)):
+            return candidate
+    for candidate in (current, *current.parents):
+        if (candidate / ".git").exists():
             return candidate
     return current
 
